@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>success</title>
+    <link rel="stylesheet" href="registration form 1.html">
+    <style>
+        body {
+            background: repeating-linear-gradient();
+        }
+        h1{
+            text-align: center;
+            color: black;
+            margin-top: 30%;
+        }
+        button{
+            text-transform: none;
+            display: block;
+            margin:0 auto;
+            height: 30px;
+            width: 100x;
+           color: yellow;
+           background-color: rgb(3, 3, 249);
+
+        }
+    </style>
+</head>
+<body>
+    <div id="success">
+        <h1>You are succesfully Register</h1>
+        <button id="backbtn">Go Back</button>
+    </div>    
+    <script>
+        document.getElementById("success").style.display ="block";
+        document.getElementById("backbtn").addEventListener("click",function() {
+            // ✅ Redirect to success page
+        window.location.href = "registration form 1.html";
+            
+        });
+       
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="success page.html">
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 25px 35px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 450px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #333;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 15px;
+    }
+
+    input[type="radio"], input[type="checkbox"] {
+      width: auto;
+      margin-right: 8px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #4facfe, #00f2fe);
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Registration Form</h1>
+    <form id="regForm">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+      <div id="nameError" class="error">Please enter your name</div>
+
+      <label for="username">Father Name:</label>
+      <input type="text" id="username" placeholder="Enter your father name" required>
+      <div id="usernameError" class="error">Please enter your father name</div>
+
+      <label>Gender:</label>
+      <input type="radio" id="male" name="gender" value="male"> Male
+      <input type="radio" id="female" name="gender" value="female"> Female
+      <div id="genderError" class="error">Please select your gender</div>
+
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" required>
+      <div id="dobError" class="error">Please select your date of birth</div>
+
+      <label for="field">Field:</label>
+      <select id="field" required>
+        <option value="">Select field</option>
+        <option value="cs">Computer Science</option>
+        <option value="it">IT</option>
+        <option value="ds">Data Sciences</option>
+      </select>
+      <div id="fieldError" class="error">Please select your field</div>
+
+      <input type="checkbox" id="box" required> I agree to Terms & Conditions
+      <div id="checkError" class="error">You must agree before submitting</div>
+
+      <button type="submit" class="btn">Sign In</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('regForm');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      let valid = true;
+
+      if (document.getElementById('name').value.trim() === "") {
+        document.getElementById('nameError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('nameError').style.display = 'none';
+      }
+
+      if (document.getElementById('username').value.trim() === "") {
+        document.getElementById('usernameError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('usernameError').style.display = 'none';
+      }
+
+      if (!document.querySelector('input[name="gender"]:checked')) {
+        document.getElementById('genderError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('genderError').style.display = 'none';
+      }
+
+      if (document.getElementById('dob').value === "") {
+        document.getElementById('dobError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('dobError').style.display = 'none';
+      }
+
+      if (document.getElementById('field').value === "") {
+        document.getElementById('fieldError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('fieldError').style.display = 'none';
+      }
+
+      if (!document.getElementById('box').checked) {
+        document.getElementById('checkError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('checkError').style.display = 'none';
+      }
+
+      if (valid) {
+        // ✅ Redirect to success page
+        window.location.href = "success page.html";
+      }
+    });
+  </script>
+</body>
+</html>
